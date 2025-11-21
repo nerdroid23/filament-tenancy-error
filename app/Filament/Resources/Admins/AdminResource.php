@@ -1,0 +1,63 @@
+<?php
+
+namespace App\Filament\Resources\Admins;
+
+use App\Filament\Resources\Admins\Pages\CreateAdmin;
+use App\Filament\Resources\Admins\Pages\EditAdmin;
+use App\Filament\Resources\Admins\Pages\ListAdmins;
+use App\Filament\Resources\Admins\Schemas\AdminForm;
+use App\Filament\Resources\Admins\Tables\AdminsTable;
+use App\Models\Admin;
+use App\Models\User;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class AdminResource extends Resource
+{
+    protected static ?string $model = User::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static ?string $slug = 'admins';
+
+    protected static bool $isScopedToTenant = false;
+
+    protected static ?string $tenantOwnershipRelationshipName = 'teams';
+
+    public static function getNavigationLabel(): string
+    {
+        return "Admins";
+    }
+
+    public static function form(Schema $schema): Schema
+    {
+        return AdminForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return AdminsTable::configure($table)
+            ->modifyQueryUsing(function ($query) {
+                return $query->where('type', 'admin');
+            });
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListAdmins::route('/'),
+            'create' => CreateAdmin::route('/create'),
+            'edit' => EditAdmin::route('/{record}/edit'),
+        ];
+    }
+}
