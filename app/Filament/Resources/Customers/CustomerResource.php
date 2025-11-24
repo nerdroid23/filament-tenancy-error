@@ -20,15 +20,15 @@ class CustomerResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $slug = 'customers';
+    protected static ?string $slug = "customers";
 
     protected static bool $isScopedToTenant = true;
 
-    // protected static ?string $tenantOwnershipRelationshipName = 'teams';
+    protected static ?string $tenantOwnershipRelationshipName = "teams";
 
     public static function getNavigationLabel(): string
     {
-        return 'Customers';
+        return "Customers";
     }
 
     public static function form(Schema $schema): Schema
@@ -38,25 +38,26 @@ class CustomerResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return CustomersTable::configure($table)
-            ->modifyQueryUsing(function ($query) {
-                return $query->where('type', 'customer');
-            });
+        return CustomersTable::configure($table)->modifyQueryUsing(function (
+            $query,
+        ) {
+            return $query->where("type", "customer");
+        });
     }
 
     public static function getRelations(): array
     {
         return [
-            //
-        ];
+                //
+            ];
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ListCustomers::route('/'),
-            'create' => CreateCustomer::route('/create'),
-            'edit' => EditCustomer::route('/{record}/edit'),
+            "index" => ListCustomers::route("/"),
+            "create" => CreateCustomer::route("/create"),
+            "edit" => EditCustomer::route("/{record}/edit"),
         ];
     }
 }

@@ -7,7 +7,6 @@ use App\Filament\Resources\Admins\Pages\EditAdmin;
 use App\Filament\Resources\Admins\Pages\ListAdmins;
 use App\Filament\Resources\Admins\Schemas\AdminForm;
 use App\Filament\Resources\Admins\Tables\AdminsTable;
-use App\Models\Admin;
 use App\Models\User;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -21,11 +20,11 @@ class AdminResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static ?string $slug = 'admins';
+    protected static ?string $slug = "admins";
 
-    protected static bool $isScopedToTenant = false;
+    protected static bool $isScopedToTenant = true;
 
-    protected static ?string $tenantOwnershipRelationshipName = 'teams';
+    protected static ?string $tenantOwnershipRelationshipName = "teams";
 
     public static function getNavigationLabel(): string
     {
@@ -39,25 +38,26 @@ class AdminResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return AdminsTable::configure($table)
-            ->modifyQueryUsing(function ($query) {
-                return $query->where('type', 'admin');
-            });
+        return AdminsTable::configure($table)->modifyQueryUsing(function (
+            $query,
+        ) {
+            return $query->where("type", "admin");
+        });
     }
 
     public static function getRelations(): array
     {
         return [
-            //
-        ];
+                //
+            ];
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ListAdmins::route('/'),
-            'create' => CreateAdmin::route('/create'),
-            'edit' => EditAdmin::route('/{record}/edit'),
+            "index" => ListAdmins::route("/"),
+            "create" => CreateAdmin::route("/create"),
+            "edit" => EditAdmin::route("/{record}/edit"),
         ];
     }
 }
